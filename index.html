@@ -462,6 +462,24 @@ body.enc-on{padding-bottom:20px}
   .pop .shkBal{max-width:220px!important;font-size:13px!important}
 }
 @media (prefers-reduced-motion:reduce){.popLive i,.pBtn.b{animation:none}}
+/* celular: medidas fixas em px para nada ficar um em cima do outro */
+@media (max-width:819px){
+  .pop{height:830px;min-height:0}
+  .popCol{top:66px;bottom:108px}
+  .pop .popKick{font-size:12px;max-width:34ch}
+  .popWord{top:262px;transform:translateY(-50%)}
+  .popProd{top:132px;height:236px}
+  .popTag{top:392px;padding:7px 10px 7px 12px;font-size:13px}
+  .popTag b{font-size:17px}
+  .popPillsWrap{gap:10px}
+  .popPills{gap:5px}
+  .popPills li{font-size:12px}
+  .pop .shkBal{display:none!important}
+  .pop .shkImg{width:118px!important}
+}
+.popTop .markTxt,.popLive{white-space:nowrap}
+@media (max-width:374px){.popLive{font-size:9.5px;padding:7px 9px}.popTop .markTxt{font-size:12.5px}}
+
 </style>
 <script>/* Versão do site: "natal" (época de Natal) ou "oficial" (resto do ano) */
 const TEMA="natal";
@@ -490,7 +508,7 @@ if(TEMA==="natal") document.documentElement.classList.add("natal");
   <ul class="popPills" id="popPills" aria-label="Vantagens">
     <li><i>✓</i>Pronta entrega</li>
     <li><i>✓</i>Pix na hora</li>
-    <li><i>✓</i>Em Porto Velho sai em menos de 1h</li>
+    <li><i>✓</i>Porto Velho: sai em menos de 1h</li>
     <li><i>✓</i>Envio pra todo o Brasil</li>
   </ul>
   <div class="popCta">
