@@ -12,3 +12,4 @@ Produtos, preços, avaliações e Pix são os mesmos nas duas versões. Qualquer
 Histórico no Git:
 - commit `0526cb0`: último site oficial antes das mudanças de Natal
 - commit `ccaa669`: primeira publicação da versão natalina
+- revisão de 19/12/2026: catálogo atualizado, aba "Peças entregues", Shokin de Papai Noel no topo e versão natalina toda em preto/azul/branco
