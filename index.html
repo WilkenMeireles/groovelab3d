@@ -207,6 +207,10 @@ body.enc-on{padding-bottom:20px}
 .campoPet input{font:600 14px var(--body);letter-spacing:0;text-transform:none;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%}
 .campoPet input:focus{outline:none;border-color:var(--blue)}
 .price .un{font:500 12px var(--mono);color:var(--muted)}
+.orcTag{align-self:flex-start;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--blue);border-radius:6px;padding:3px 8px}
+.orcTxt{margin:0;font-size:13px;line-height:1.35;color:var(--muted)}
+.orcTit{margin:4px 0 12px;font-size:18px}.orcTit small{display:block;font:500 12px var(--mono);color:var(--muted);letter-spacing:.04em;margin-top:4px}
+.orcGrid{margin-bottom:26px}
 .entrTag{align-self:flex-start;font:700 11px var(--mono);letter-spacing:.08em;color:#071426;background:var(--zap);border-radius:6px;padding:3px 8px}
 .encBtn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;margin-left:auto}
 .medidas{display:flex;align-items:flex-start;gap:6px;margin-top:6px;font:500 12px var(--mono);color:var(--fg);opacity:.85}
@@ -610,6 +614,8 @@ const AVISO="";
     <h2>Encomenda personalizada</h2>
     <p>Chaveiro com nome, bolacha com logo, brinde para empresa ou uma peça do seu jeito. Preencha o que souber e a gente responde no WhatsApp com o orçamento e o prazo.</p>
   </div>
+  <h3 class="orcTit">Peças sob encomenda <small>sem preço fixo · orçamento no WhatsApp</small></h3>
+  <div class="grid orcGrid" id="orcList"></div>
   <form id="fEnc" novalidate>
     <fieldset>
       <legend>Seus dados</legend>
@@ -997,7 +1003,6 @@ const PRODUTOS = [
   {cat:"Utilidades para casa", nome:"Suporte de Celular Canelado", det:"Suporte de mesa para celular · cor caramelo", preco:30, fotos:[IMG_SUPC1,IMG_SUPC2]},
   {cat:"Já entregues", encomenda:true, nome:"Chaveiro Club Room", det:"Chaveiro personalizado com a logo do cliente, efeito derretido", preco:0, fotos:[IMG_CLUBROOM]},
   {cat:"Já entregues", encomenda:true, nome:"Chaveiro W&R Construct", det:"Chaveiro com a logo e o mascote da empresa do cliente, em 4 cores", preco:0, fotos:[IMG_WR]},
-  {cat:"Já entregues", encomenda:true, nome:"Letra Personalizada com Nome", det:"Letra inicial com o nome da criança e coroa dourada", preco:0, fotos:[IMG_RAVI]},
   {cat:"Já entregues", encomenda:true, nome:"Suporte JBL Go 3", det:"Alien que segura a caixinha JBL Go 3 · pintado à mão", preco:220, fotos:[IMG_ROCK1,IMG_ROCK2,IMG_ROCK3,IMG_ROCK4,IMG_ROCK5,IMG_ROCK6]},
   {cat:"Capinhas de celular", nome:"Capinha Orgânica Vazada", det:"Capinha de formas orgânicas vazadas, branca, para iPhone 13", preco:35, fotos:[IMG_CAPA1,IMG_CAPA2]},
 {cat:"Capinhas de celular", nome:"Capinha Orgânica Vazada Preta", det:"Capinha de formas orgânicas vazadas, preta com brilho, para iPhone 14", preco:40, fotos:[IMG_CAPA3,IMG_CAPA4]},
@@ -1021,6 +1026,11 @@ const PRODUTOS = [
   {cat:"Peças colecionáveis", nome:"Mini Jesus", esgotado:true, det:"Miniatura de Jesus · preço por unidade, ótima para lembrancinha", preco:15, fotos:[IMG_MINIJ]},
   {cat:"Peças colecionáveis", nome:"Boneco Bart", det:"Boneco colorido de braços abertos", preco:100, fotos:[IMG_BART]},
   {cat:"Peças colecionáveis", nome:"Cruz Flutuante", det:"Cruz que parece flutuar no suporte", preco:50, fotos:[IMG_CRUZ]},
+  /* ===== Sob encomenda: sem preço fixo, valor conforme o pedido (orçamento no WhatsApp) ===== */
+  {cat:"Sob encomenda", orcamento:true, nome:"Topo de Bolo", det:"Topo de bolo impresso em 3D, no tema e nas cores da sua festa", preco:0},
+  {cat:"Sob encomenda", orcamento:true, nome:"Topo de Bolo com Nome e Idade", det:"Topo de bolo com o nome e a idade do aniversariante", preco:0},
+  {cat:"Sob encomenda", orcamento:true, nome:"Letra Personalizada com Nome", det:"Letra inicial com o nome da criança e coroa dourada", preco:0, fotos:[IMG_RAVI]},
+  {cat:"Sob encomenda", orcamento:true, nome:"Decoração Natalina", det:"Decoração de Natal personalizada, feita sob medida para a sua casa ou empresa", preco:0},
   /* ===== Novos (já divulgados) · 19/12/2026 · faltam fotos: adicione em fotos:[...] ===== */
   {cat:"Porta cigarros", nome:"Porta-Cigarros 3D", det:"Estrutura geométrica vazada com tampa articulada, impresso em 3D em PETG. Pronta entrega em Porto Velho em menos de 1h", preco:59.90, fotos:[IMG_PCIG1,IMG_PCIG2,IMG_PCIG3],
    cores:[{nome:"Preto/branco",cor:"#1b1b1b",fotos:[]},{nome:"Vermelho",cor:"#c8262e",fotos:[]},{nome:"Bege/branco",cor:"#d8c3a0",fotos:[]},{nome:"Verde militar/preto",cor:"#4b5320",fotos:[]}]},
@@ -1042,6 +1052,10 @@ function encLink(p,i){
   } else t += ` Pode me passar o valor e o prazo?`;
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 }
+function orcLink(p){
+  const t = `Olá, GROOVE LAB 3D! Quero um orçamento de: *${p.nome}*.\n\nVou te passar o tamanho, o nome/texto e as cores. Qual o valor e o prazo?`;
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+}
 document.addEventListener("input",e=>{ const el=e.target.closest("[data-nome]"); if(!el) return; const i=+el.dataset.nome; NOMES[i]=el.value;
   const a=document.querySelector(`[data-enc="${i}"]`); if(a) a.href=encLink(PRODUTOS[i],i); });
 const VISTOS = new Set();   // cards que já apareceram (anima só na 1ª vez)
@@ -1060,7 +1074,7 @@ const sel = {};           // produto -> cor escolhida
 const pos = {};           // produto -> foto atual
 let filtro = "Tudo";
 const ULTIMA = "Já entregues"; // aba de prova social, sempre no fim
-const cats = [...new Set(PRODUTOS.filter(p=>!p.encomenda).map(p=>p.cat))].sort((a,b)=> (a===ULTIMA)-(b===ULTIMA) || a.localeCompare(b,"pt-BR"));
+const cats = [...new Set(PRODUTOS.filter(p=>!p.encomenda&&!p.orcamento).map(p=>p.cat))].sort((a,b)=> (a===ULTIMA)-(b===ULTIMA) || a.localeCompare(b,"pt-BR"));
 const $ = id => document.getElementById(id);
 const fotosDe = (p,c) => [...((p.cores&&p.cores[c]&&p.cores[c].fotos)||[]), ...(p.fotos||[])];
 const selOf = i => { if(sel[i]!=null) return sel[i]; const p=PRODUTOS[i]; if(p.cores){ const k=p.cores.findIndex(x=>!x.esgotado); return k<0?0:k; } return 0; };
@@ -1087,10 +1101,11 @@ function card(p,i){
     ${gal}
     <div><h3>${p.nome}</h3><div class="meta">${p.det}</div>${p.medidas?`<div class="medidas"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21 21 3M7 21l-4-4M11 17l-2-2M15 13l-2-2M19 9l-2-2M21 7l-4-4"/></svg>${p.medidas}</div>`:""}${p.de?`<div class="promoTag">Promoção · ${Math.round((1-p.preco/p.de)*100)}% off</div>`:""}${p.prazo?`<div class="prazo">Sob encomenda · fica pronto em ${p.prazo}</div>`:""}</div>
     ${cores}
+    ${p.orcamento ? `<span class="orcTag">Sob encomenda</span><p class="orcTxt">Sem preço fixo: o valor é calculado conforme o pedido (tamanho, nome e cores).</p>` : ""}
     ${p.encomenda ? `<span class="entrTag">✓ Entregue${p.entregue?` em ${p.entregue.split("-").reverse().join("/")}`:""}</span>` : ""}
     ${p.campo ? `<label class="campoPet"><span>${p.campo}</span><input type="text" data-nome="${i}" value="${(NOMES[i]||"").replace(/"/g,"&quot;")}" placeholder="Ex.: Thor, Mel, Bob (um por tag)" autocomplete="off"></label>` : ""}
-    <div class="row">${p.encomenda ? (p.preco>0 ? `<span class="price">${brl(p.preco)}${p.un?` <small class="un">${p.un}</small>`:""}</span>` : "") : p.de ? `<span class="priceBox"><s class="old">${brl(p.de)}</s><span class="price promo">${brl(p.preco)}</span></span>` : `<span class="price">${brl(p.preco)}</span>`}
-    ${p.encomenda ? `<a class="btn encBtn" target="_blank" rel="noopener" href="${encLink(p,i)}" data-enc="${i}">Fazer encomenda</a>` : (p.esgotado || (p.cores && p.cores[c].esgotado)) ? `<span class="soldBtn">Esgotado</span>` : q ? `<div class="qty"><button type="button" data-m="${k}" aria-label="Tirar um">−</button><span>${q}</span><button type="button" data-p="${k}" aria-label="Adicionar mais um">+</button></div>`
+    <div class="row">${p.orcamento ? `<a class="btn encBtn" target="_blank" rel="noopener" href="${orcLink(p)}">Pedir orçamento no WhatsApp</a>` : p.encomenda ? (p.preco>0 ? `<span class="price">${brl(p.preco)}${p.un?` <small class="un">${p.un}</small>`:""}</span>` : "") : p.de ? `<span class="priceBox"><s class="old">${brl(p.de)}</s><span class="price promo">${brl(p.preco)}</span></span>` : `<span class="price">${brl(p.preco)}</span>`}
+    ${p.orcamento ? "" : p.encomenda ? `<a class="btn encBtn" target="_blank" rel="noopener" href="${encLink(p,i)}" data-enc="${i}">Fazer encomenda</a>` : (p.esgotado || (p.cores && p.cores[c].esgotado)) ? `<span class="soldBtn">Esgotado</span>` : q ? `<div class="qty"><button type="button" data-m="${k}" aria-label="Tirar um">−</button><span>${q}</span><button type="button" data-p="${k}" aria-label="Adicionar mais um">+</button></div>`
         : `<button class="btn" type="button" data-p="${k}">Adicionar ao carrinho</button>`}</div>
   </article>`;
 }
@@ -1114,6 +1129,7 @@ function lista(){
   $("entrList").innerHTML = PRODUTOS.map((p,i)=>[p,i]).filter(([p])=>p.encomenda)
     .sort((a,b)=>(b[0].entregue||(b[0].campo?"0":"")).localeCompare(a[0].entregue||(a[0].campo?"0":"")))
     .map(([p,i])=>card(p,i)).join("");
+  $("orcList").innerHTML = PRODUTOS.map((p,i)=>[p,i]).filter(([p])=>p.orcamento).map(([p,i])=>card(p,i)).join("");
   revela();
 }
 const preco = k => PRODUTOS[+k.split("|")[0]].preco;
@@ -1391,7 +1407,7 @@ function avRender(){
   E("avList").innerHTML = AVALIACOES.length ? AVALIACOES.map(a=>`<figure class="avCard">${a.foto?`<img src="${a.foto}" alt="Foto de ${esc(a.nome)}" loading="lazy">`:""}<div class="st" aria-label="Nota ${a.nota} de 5">${"★".repeat(a.nota)}${"☆".repeat(5-a.nota)}</div><p>${esc(a.texto)}</p><footer><span class="avAv">${a.perfil?`<img src="${a.perfil}" alt="">`:AV_SOMBRA[a.sexo==="m"?"m":"f"]}</span><span><b>${esc(a.nome)}</b>${a.peca?`<small>${esc(a.peca)}</small>`:""}</span></footer></figure>`).join("")
     : `<div class="avEmpty">Ainda não temos avaliações publicadas. Seja o primeiro a contar como ficou a sua peça! ⚡</div>`;
 }
-E("aPecas").innerHTML=[...new Set(PRODUTOS.filter(p=>!p.encomenda).map(p=>p.nome))].sort((a,b)=>a.localeCompare(b,"pt-BR")).map(n=>`<option value="${n.replace(/"/g,"&quot;")}">`).join("");
+E("aPecas").innerHTML=[...new Set(PRODUTOS.filter(p=>!p.encomenda&&!p.orcamento).map(p=>p.nome))].sort((a,b)=>a.localeCompare(b,"pt-BR")).map(n=>`<option value="${n.replace(/"/g,"&quot;")}">`).join("");
 function avNota(){ const r=document.querySelector('input[name="nota"]:checked'); return r?+r.value:0; }
 function avMsg(){
   const n=avNota(), L=["Olá, GROOVE LAB 3D! Quero deixar minha avaliação ⭐",""];
